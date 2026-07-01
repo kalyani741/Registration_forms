@@ -1,0 +1,1365 @@
+ formatted · HTML
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sanskriti University Placement Registration Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            background: #f4f7fc;
+            padding: 24px;
+            color: #1f2630;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+        
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            padding: 16px 22px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .topbar h1 {
+            font-size: 18px;
+            color: #1a3c6e;
+        }
+        
+        .topbar .sub {
+            font-size: 12px;
+            color: #667;
+            margin-top: 2px;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .tab-btn {
+            padding: 9px 16px;
+            border-radius: 8px;
+            border: 1px solid #d7dce5;
+            background: #fff;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 13px;
+            color: #1a3c6e;
+        }
+        
+        .tab-btn.active {
+            background: #1a3c6e;
+            color: #fff;
+            border-color: #1a3c6e;
+        }
+        
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: #1a3c6e;
+            color: #fff;
+            text-align: center;
+            padding: 22px;
+        }
+        
+        .header h2 {
+            margin-bottom: 4px;
+            font-size: 20px;
+        }
+        
+        .header p {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+        
+        .form-body {
+            padding: 22px 26px;
+        }
+        
+        .section-title {
+            color: #1a3c6e;
+            font-size: 16px;
+            margin: 18px 0 12px;
+            border-bottom: 2px solid #1a3c6e;
+            padding-bottom: 6px;
+        }
+        
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+        
+        .field {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        label {
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 13px;
+        }
+        
+        .hint {
+            font-size: 11px;
+            color: #7a8494;
+            font-weight: normal;
+            margin-top: 3px;
+        }
+        
+        input,
+        select,
+        textarea {
+            padding: 9px 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+        
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #1a3c6e;
+        }
+        
+        .drive-note {
+            background: #eef4ff;
+            border: 1px solid #c7d9f5;
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 12px;
+            color: #274a7a;
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+        /* ---- Photo / document upload widget ---- */
+        
+        .doc-upload-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px 24px;
+            margin-bottom: 16px;
+        }
+        
+        .doc-upload-label {
+            font-weight: bold;
+            font-size: 13px;
+            margin-bottom: 0;
+        }
+        
+        .photo-upload-row {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .photo-preview {
+            width: 70px;
+            height: 70px;
+            border-radius: 10px;
+            border: 2px dashed #c7d9f5;
+            background: #eef4ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        
+        .photo-preview.photo-preview-round {
+            border-radius: 50%;
+        }
+        
+        .photo-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .photo-preview span {
+            font-size: 10.5px;
+            color: #7a96c4;
+            text-align: center;
+            padding: 4px;
+            font-weight: bold;
+        }
+        
+        .photo-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        
+        .file-btn-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .file-label-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            background: #1a3c6e;
+            color: #fff;
+            border-radius: 6px;
+            font-size: 12.5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .file-label-btn:hover {
+            background: #15315a;
+        }
+        
+        .file-name-text {
+            font-size: 11.5px;
+            color: #667;
+        }
+        
+        .remove-photo-btn {
+            font-size: 11.5px;
+            color: #b3261e;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            padding: 0;
+        }
+        
+        .buttons {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 11px 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 13px;
+        }
+        
+        .submit {
+            background: #1a3c6e;
+            color: #fff;
+        }
+        
+        .reset {
+            background: #6c757d;
+            color: #fff;
+        }
+        
+        .download {
+            background: #198754;
+            color: #fff;
+        }
+        
+        .ghost {
+            background: #fff;
+            color: #1a3c6e;
+            border: 1px solid #1a3c6e;
+        }
+        
+        .error-msg {
+            color: #b3261e;
+            font-size: 12px;
+            margin-top: 4px;
+            min-height: 14px;
+        }
+        
+        .toast {
+            position: fixed;
+            top: 18px;
+            right: 18px;
+            background: #1a3c6e;
+            color: #fff;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 13px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 50;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12.5px;
+        }
+        
+        table th,
+        table td {
+            border: 1px solid #e3e6ec;
+            padding: 9px 8px;
+            text-align: left;
+            vertical-align: middle;
+        }
+        
+        table th {
+            background: #1a3c6e;
+            color: #fff;
+            font-size: 11.5px;
+            position: sticky;
+            top: 0;
+        }
+        
+        table tbody tr:nth-child(even) {
+            background: #f8f9fc;
+        }
+        
+        .table-wrap {
+            overflow-x: auto;
+            padding: 0 4px 4px;
+        }
+        
+        .thumb {
+            width: 34px;
+            height: 34px;
+            border-radius: 6px;
+            object-fit: cover;
+            border: 1px solid #ddd;
+            background: #eee;
+        }
+        
+        .thumb-fallback {
+            width: 34px;
+            height: 34px;
+            border-radius: 6px;
+            background: #dde3ee;
+            color: #1a3c6e;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .pill {
+            padding: 3px 9px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        
+        .pill-in {
+            background: #dff3e6;
+            color: #19763f;
+        }
+        
+        .pill-out {
+            background: #fde6e6;
+            color: #a3322c;
+        }
+        
+        .link-btn {
+            color: #1a3c6e;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        
+        .empty-state {
+            padding: 50px 20px;
+            text-align: center;
+            color: #8a93a3;
+        }
+        
+        .top-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 18px 6px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .search-box {
+            padding: 9px 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 13px;
+            width: 240px;
+        }
+        
+        .profile-wrap {
+            padding: 30px;
+            max-width: 760px;
+            margin: auto;
+        }
+        
+        .resume-card {
+            background: #fff;
+            border-radius: 14px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .resume-top {
+            background: #1a3c6e;
+            color: #fff;
+            padding: 30px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .resume-photo {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #fff;
+            background: #33538a;
+            flex-shrink: 0;
+        }
+        
+        .resume-photo-fallback {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            border: 3px solid #fff;
+            background: #33538a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .resume-name {
+            font-size: 22px;
+            font-weight: bold;
+        }
+        
+        .resume-role {
+            font-size: 13px;
+            opacity: 0.9;
+            margin-top: 4px;
+        }
+        
+        .resume-reg {
+            font-size: 11px;
+            opacity: 0.75;
+            margin-top: 6px;
+        }
+        
+        .resume-body {
+            padding: 26px 30px;
+        }
+        
+        .resume-section {
+            margin-bottom: 22px;
+        }
+        
+        .resume-section h3 {
+            color: #1a3c6e;
+            font-size: 14px;
+            border-bottom: 1px solid #e3e6ec;
+            padding-bottom: 6px;
+            margin-bottom: 12px;
+        }
+        
+        .resume-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        
+        .resume-item label {
+            display: block;
+            font-size: 11px;
+            color: #8a93a3;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+        
+        .resume-item div {
+            font-size: 13.5px;
+        }
+        
+        .doc-links {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .doc-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border: 1px solid #d7dce5;
+            border-radius: 20px;
+            font-size: 12px;
+            text-decoration: none;
+            color: #1a3c6e;
+        }
+        
+        .doc-chip.disabled {
+            color: #aab;
+            border-color: #eee;
+            pointer-events: none;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 14px;
+            color: #1a3c6e;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        @media (max-width: 768px) {
+            .row {
+                grid-template-columns: 1fr;
+            }
+            .doc-upload-grid {
+                grid-template-columns: 1fr;
+            }
+            .resume-grid {
+                grid-template-columns: 1fr;
+            }
+            .resume-top {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app"></div>
+
+    <script>
+        (function() {
+            var state = {
+                view: 'register', // register | admin | profile
+                profileRegNo: null,
+                students: [],
+                loading: true,
+                toast: null,
+                search: '',
+                docs: {
+                    photo: {
+                        dataUrl: null,
+                        fileName: null
+                    },
+                    idCard: {
+                        dataUrl: null,
+                        fileName: null
+                    },
+                    govtId: {
+                        dataUrl: null,
+                        fileName: null
+                    },
+                    signature: {
+                        dataUrl: null,
+                        fileName: null
+                    },
+                },
+            };
+
+            var DOC_FIELDS = [{
+                key: 'photo',
+                label: 'Passport photo',
+                required: true
+            }, {
+                key: 'idCard',
+                label: 'University ID card',
+                required: false
+            }, {
+                key: 'govtId',
+                label: 'Government ID',
+                required: false
+            }, {
+                key: 'signature',
+                label: 'Student signature',
+                required: false
+            }, ];
+
+            var MAX_DOC_BYTES = 1.5 * 1024 * 1024; // 1.5MB cap to keep storage light
+
+            function emptyDocs() {
+                var d = {};
+                DOC_FIELDS.forEach(function(f) {
+                    d[f.key] = {
+                        dataUrl: null,
+                        fileName: null
+                    };
+                });
+                return d;
+            }
+
+            function escapeHtml(s) {
+                return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) {
+                    return {
+                        '&': '&amp;',
+                        '<': '&lt;',
+                        '>': '&gt;',
+                        '"': '&quot;',
+                        "'": '&#39;',
+                    }[c];
+                });
+            }
+
+            function csvEscape(val) {
+                var s = String(val == null ? '' : val);
+                if (/[",\n]/.test(s)) {
+                    s = '"' + s.replace(/"/g, '""') + '"';
+                }
+                return s;
+            }
+
+            function getAppBaseUrl() {
+                return window.location.origin + window.location.pathname;
+            }
+
+            function resumeUrlFor(regNo) {
+                return getAppBaseUrl() + '#profile=' + encodeURIComponent(regNo);
+            }
+
+            // ---- Storage ----
+            async function loadStudents() {
+                try {
+                    var res = await window.storage.get('students', true);
+                    state.students = res ? JSON.parse(res.value) : [];
+                } catch (e) {
+                    state.students = [];
+                }
+                state.loading = false;
+                render();
+            }
+            async function saveStudents() {
+                try {
+                    await window.storage.set('students', JSON.stringify(state.students), true);
+                } catch (e) {
+                    showToast('Storage error — your data may not have saved.');
+                }
+            }
+            async function loadCounter() {
+                try {
+                    var res = await window.storage.get('regCounter', true);
+                    return res ? parseInt(res.value, 10) : 1;
+                } catch (e) {
+                    return 1;
+                }
+            }
+            async function saveCounter(n) {
+                try {
+                    await window.storage.set('regCounter', String(n), true);
+                } catch (e) {}
+            }
+
+            function showToast(msg) {
+                state.toast = msg;
+                render();
+                setTimeout(function() {
+                    state.toast = null;
+                    render();
+                }, 2600);
+            }
+
+            // ---- Routing ----
+            function parseHash() {
+                var h = window.location.hash || '';
+                var m = h.match(/#profile=([^&]+)/);
+                if (m) {
+                    state.view = 'profile';
+                    state.profileRegNo = decodeURIComponent(m[1]);
+                }
+            }
+            window.addEventListener('hashchange', function() {
+                parseHash();
+                render();
+            });
+
+            function goTo(view) {
+                state.view = view;
+                if (view !== 'profile') {
+                    window.location.hash = '';
+                }
+                if (view === 'register') {
+                    state.docs = emptyDocs();
+                }
+                render();
+                window.scrollTo(0, 0);
+            }
+
+            function openProfile(regNo) {
+                window.location.hash = 'profile=' + encodeURIComponent(regNo);
+                state.view = 'profile';
+                state.profileRegNo = regNo;
+                render();
+                window.scrollTo(0, 0);
+            }
+
+            // ---- CSV export ----
+            function downloadCSV() {
+                if (state.students.length === 0) {
+                    showToast('No registered students yet.');
+                    return;
+                }
+                var headers = [
+                    'RegNo',
+                    'Name',
+                    'Email',
+                    'Phone',
+                    'Course',
+                    'Position',
+                    'Enrollment',
+                    '10th %',
+                    '12th %',
+                    'CGPA',
+                    'Preference',
+                    'OptOutReason',
+                    'HasPhoto',
+                    'HasUniversityID',
+                    'HasGovtID',
+                    'HasSignature',
+                    'ResumeURL',
+                ];
+                var lines = [headers.map(csvEscape).join(',')];
+                state.students.forEach(function(s) {
+                    lines.push(
+                        [
+                            s.regNo,
+                            s.name,
+                            s.email,
+                            s.phone,
+                            s.course,
+                            s.position,
+                            s.enrollment,
+                            s.tenth,
+                            s.twelfth,
+                            s.cgpa,
+                            s.preference,
+                            s.optOutReason || '',
+                            s.docs && s.docs.photo && s.docs.photo.dataUrl ? 'Yes' : 'No',
+                            s.docs && s.docs.idCard && s.docs.idCard.dataUrl ? 'Yes' : 'No',
+                            s.docs && s.docs.govtId && s.docs.govtId.dataUrl ? 'Yes' : 'No',
+                            s.docs && s.docs.signature && s.docs.signature.dataUrl ? 'Yes' : 'No',
+                            resumeUrlFor(s.regNo),
+                        ]
+                        .map(csvEscape)
+                        .join(','),
+                    );
+                });
+                var blob = new Blob([lines.join('\n')], {
+                    type: 'text/csv;charset=utf-8;',
+                });
+                var url = URL.createObjectURL(blob);
+                var a = document.createElement('a');
+                a.href = url;
+                a.download = 'Student_Registration.csv';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                URL.revokeObjectURL(url);
+            }
+
+            // ---- Document upload handling (photo, ID card, govt ID, signature) ----
+            function handleDocFile(docKey, file) {
+                var err = document.getElementById('formError');
+                if (err) err.textContent = '';
+
+                if (!file) return;
+
+                var isImage = /^image\//.test(file.type);
+                var isPdf = file.type === 'application/pdf';
+                if (!isImage && !isPdf) {
+                    showToast('Please choose an image (JPG/PNG) or PDF file.');
+                    return;
+                }
+                if (file.size > MAX_DOC_BYTES) {
+                    showToast('File is too large — please use a file under 1.5MB.');
+                    return;
+                }
+
+                var reader = new FileReader();
+                reader.onload = function(e) {
+                    state.docs[docKey] = {
+                        dataUrl: e.target.result,
+                        fileName: file.name,
+                        isPdf: isPdf,
+                    };
+                    render();
+                };
+                reader.onerror = function() {
+                    showToast('Could not read that file — please try a different one.');
+                };
+                reader.readAsDataURL(file);
+            }
+
+            function clearDoc(docKey) {
+                state.docs[docKey] = {
+                    dataUrl: null,
+                    fileName: null
+                };
+                render();
+            }
+
+            // ---- Form submit ----
+            async function handleSubmit(e) {
+                e.preventDefault();
+                var f = e.target;
+                var err = document.getElementById('formError');
+                err.textContent = '';
+
+                if (!state.docs.photo.dataUrl) {
+                    err.textContent = 'Please upload a passport photo before submitting.';
+                    return;
+                }
+
+                var counter = await loadCounter();
+                var regNo = 'SU/INOP/' + String(counter).padStart(4, '0');
+
+                var data = {
+                    regNo: regNo,
+                    registrationDate: new Date().toISOString().split('T')[0],
+                    name: f.candidateName.value.trim(),
+                    email: f.email.value.trim(),
+                    phone: f.phone.value.trim(),
+                    course: f.course.value,
+                    position: f.position.value,
+                    enrollment: f.enrollment.value.trim(),
+                    tenth: f.tenth.value,
+                    twelfth: f.twelfth.value,
+                    cgpa: f.cgpa.value,
+                    preference: f.communicationPreference.value,
+                    optOutReason: f.optOutReason ? f.optOutReason.value : '',
+                    docs: {
+                        photo: state.docs.photo,
+                        idCard: state.docs.idCard,
+                        govtId: state.docs.govtId,
+                        signature: state.docs.signature,
+                    },
+                };
+
+                state.students.push(data);
+                await saveStudents();
+                await saveCounter(counter + 1);
+
+                state.docs = emptyDocs();
+
+                showToast('Registration submitted — Reg No ' + regNo);
+                f.reset();
+                goTo('admin');
+            }
+
+            // ---- Templates ----
+            function topbar() {
+                return (
+                    '' +
+                    '<div class="topbar">' +
+                    '  <div><h1>Sanskriti University Placement Portal</h1><div class="sub">Registration &middot; Records &middot; Student profiles</div></div>' +
+                    '  <div class="tabs">' +
+                    '    <button class="tab-btn ' +
+                    (state.view === 'register' ? 'active' : '') +
+                    '" id="navRegister">Register</button>' +
+                    '    <button class="tab-btn ' +
+                    (state.view === 'admin' ? 'active' : '') +
+                    '" id="navAdmin">Registered students</button>' +
+                    '  </div>' +
+                    '</div>'
+                );
+            }
+
+            function docUploadBlock(docKey, label, hint, isCircular) {
+                var doc = state.docs[docKey];
+                var inputId = docKey + 'FileInput';
+                var removeId = docKey + 'RemoveBtn';
+
+                var previewInner;
+                if (doc.dataUrl && doc.isPdf) {
+                    previewInner = '<span>PDF<br>FILE</span>';
+                } else if (doc.dataUrl) {
+                    previewInner =
+                        '<img src="' + doc.dataUrl + '" alt="' + escapeHtml(label) + ' preview">';
+                } else {
+                    previewInner = '<span>NO<br>FILE</span>';
+                }
+
+                return (
+                    '' +
+                    '<div class="photo-upload-row">' +
+                    '  <div class="photo-preview' +
+                    (isCircular ? ' photo-preview-round' : '') +
+                    '" id="' +
+                    docKey +
+                    'Preview">' +
+                    previewInner +
+                    '</div>' +
+                    '  <div class="photo-controls">' +
+                    '    <label class="doc-upload-label">' +
+                    escapeHtml(label) +
+                    '</label>' +
+                    '    <div class="file-btn-row">' +
+                    '      <label class="file-label-btn" for="' +
+                    inputId +
+                    '">Choose file</label>' +
+                    '      <input type="file" id="' +
+                    inputId +
+                    '" data-doc-key="' +
+                    docKey +
+                    '" class="doc-file-input" accept="image/png, image/jpeg, image/jpg, application/pdf" style="display:none;">' +
+                    (doc.dataUrl ?
+                        '<button type="button" class="remove-photo-btn" id="' +
+                        removeId +
+                        '" data-doc-key="' +
+                        docKey +
+                        '">Remove</button>' :
+                        '') +
+                    '    </div>' +
+                    '    <span class="file-name-text">' +
+                    (doc.fileName ? escapeHtml(doc.fileName) : hint) +
+                    '</span>' +
+                    '  </div>' +
+                    '</div>'
+                );
+            }
+
+            function registerView() {
+                return (
+                    '' +
+                    '<div class="card">' +
+                    '  <div class="header">' +
+                    '    <h2>Student Registration &amp; Consent</h2>' +
+                    '    <p>Sanskriti University Placement Registration</p>' +
+                    '  </div>' +
+                    '  <div class="form-body">' +
+                    '    <form id="studentForm">' +
+                    '      <div class="section-title">Personal information</div>' +
+                    '      <div class="row">' +
+                    '        <div class="field"><label>Name of candidate</label><input type="text" name="candidateName" required></div>' +
+                    '        <div class="field"><label>Email</label><input type="email" name="email" required></div>' +
+                    '      </div>' +
+                    '      <div class="row">' +
+                    '        <div class="field"><label>Phone number</label><input type="tel" name="phone" required></div>' +
+                    '        <div class="field"><label>Enrollment number</label><input type="text" name="enrollment" required></div>' +
+                    '      </div>' +
+                    '      <div class="section-title">Academic details</div>' +
+                    '      <div class="row">' +
+                    '        <div class="field"><label>Course / School</label>' +
+                    '          <select name="course" required><option value="">Select</option>' + ['SOEIT', 'SOMC', 'SOR', 'SOE', 'SOMAS', 'SOD', 'SON', 'SOP']
+                    .map(function(o) {
+                        return '<option>' + o + '</option>';
+                    })
+                    .join('') +
+                    '          </select></div>' +
+                    '        <div class="field"><label>Position applied for</label>' +
+                    '          <select name="position" required><option value="">Select position</option>' + [
+                        'Software Developer',
+                        'Web Developer',
+                        'Frontend Developer',
+                        'Backend Developer',
+                        'Full Stack Developer',
+                        'Data Analyst',
+                        'Data Scientist',
+                        'Machine Learning Engineer',
+                        'AI Engineer',
+                        'Cyber Security Analyst',
+                        'Cloud Engineer',
+                        'DevOps Engineer',
+                        'Network Engineer',
+                        'Business Analyst',
+                        'Marketing Executive',
+                        'HR Executive',
+                        'Finance Executive',
+                        'Sales Executive',
+                        'Operations Executive',
+                        'Management Trainee',
+                        'Graduate Engineer Trainee (GET)',
+                        'Internship',
+                        'Other',
+                    ]
+                    .map(function(o) {
+                        return '<option>' + o + '</option>';
+                    })
+                    .join('') +
+                    '          </select></div>' +
+                    '      </div>' +
+                    '      <div class="row">' +
+                    '        <div class="field"><label>10th percentage</label><input type="number" step="0.01" min="0" max="100" name="tenth"></div>' +
+                    '        <div class="field"><label>12th percentage</label><input type="number" step="0.01" min="0" max="100" name="twelfth"></div>' +
+                    '      </div>' +
+                    '      <div class="row">' +
+                    '        <div class="field"><label>Last semester CGPA</label><input type="number" step="0.01" min="0" max="10" name="cgpa"></div>' +
+                    '        <div></div>' +
+                    '      </div>' +
+                    '      <div class="section-title">Documents &amp; photo</div>' +
+                    '      <div class="drive-note">Upload files directly below — JPG, PNG, or PDF, each under 1.5MB. Photo is required; the rest are optional.</div>' +
+                    '      <div class="doc-upload-grid">' +
+                    docUploadBlock(
+                        'photo',
+                        'Passport photo',
+                        'Required. Used on your profile and resume.',
+                        true,
+                    ) +
+                    docUploadBlock('idCard', 'University ID card', 'Optional. JPG, PNG, or PDF.', false) +
+                    docUploadBlock('govtId', 'Government ID', 'Optional. JPG, PNG, or PDF.', false) +
+                    docUploadBlock('signature', 'Student signature', 'Optional. JPG, PNG, or PDF.', false) +
+                    '      </div>' +
+                    '      <div class="section-title">Communication preference</div>' +
+                    '      <div class="row">' +
+                    '        <div class="field"><label>Placement consent</label>' +
+                    '          <select id="communicationPreference" name="communicationPreference">' +
+                    '            <option value="">Select</option><option>Opt-In</option><option>Opt-Out</option>' +
+                    '          </select></div>' +
+                    '        <div class="field" id="optOutBox" style="display:none;"><label>Reason for opt-out</label>' +
+                    '          <select name="optOutReason"><option value="">Select reason</option><option>Higher Studies</option><option>Family Business</option><option>Startup</option></select></div>' +
+                    '      </div>' +
+                    '      <div id="formError" class="error-msg"></div>' +
+                    '      <div class="buttons">' +
+                    '        <button type="submit" class="btn submit">Submit registration</button>' +
+                    '        <button type="reset" class="btn reset" id="resetFormBtn">Reset</button>' +
+                    '      </div>' +
+                    '    </form>' +
+                    '  </div>' +
+                    '</div>'
+                );
+            }
+
+            function thumbCell(dataUrl, label) {
+                if (dataUrl) {
+                    return '<img class="thumb" src="' + dataUrl + '" alt="' + escapeHtml(label) + '">';
+                }
+                return '<div class="thumb-fallback">N/A</div>';
+            }
+
+            function adminView() {
+                var q = state.search.toLowerCase();
+                var list = state.students.filter(function(s) {
+                    if (!q) return true;
+                    return (
+                        (s.name || '').toLowerCase().indexOf(q) > -1 ||
+                        (s.regNo || '').toLowerCase().indexOf(q) > -1 ||
+                        (s.enrollment || '').toLowerCase().indexOf(q) > -1
+                    );
+                });
+
+                var rows = list
+                    .map(function(s) {
+                        return (
+                            '<tr>' +
+                            '<td>' +
+                            escapeHtml(s.regNo) +
+                            '</td>' +
+                            '<td>' +
+                            thumbCell(s.docs && s.docs.photo ? s.docs.photo.dataUrl : null, s.name) +
+                            '</td>' +
+                            '<td>' +
+                            escapeHtml(s.name) +
+                            '</td>' +
+                            '<td>' +
+                            escapeHtml(s.course) +
+                            '</td>' +
+                            '<td>' +
+                            escapeHtml(s.position) +
+                            '</td>' +
+                            '<td>' +
+                            escapeHtml(s.cgpa) +
+                            '</td>' +
+                            '<td><span class="pill ' +
+                            (s.preference === 'Opt-Out' ? 'pill-out' : 'pill-in') +
+                            '">' +
+                            escapeHtml(s.preference || 'Not set') +
+                            '</span></td>' +
+                            '<td><a class="link-btn" data-regno="' +
+                            escapeHtml(s.regNo) +
+                            '" data-action="view">View profile &rarr;</a></td>' +
+                            '</tr>'
+                        );
+                    })
+                    .join('');
+
+                return (
+                    '' +
+                    '<div class="card">' +
+                    '  <div class="top-actions">' +
+                    '    <input class="search-box" id="searchBox" placeholder="Search by name, reg no, enrollment..." value="' +
+                    escapeHtml(state.search) +
+                    '">' +
+                    '    <div style="display:flex; gap:8px;">' +
+                    '      <button class="btn ghost" id="goRegisterBtn">+ New registration</button>' +
+                    '      <button class="btn download" id="downloadCsvBtn">Download CSV</button>' +
+                    '    </div>' +
+                    '  </div>' +
+                    '  <div class="table-wrap">' +
+                    (list.length === 0 ?
+                        '<div class="empty-state">' +
+                        (state.students.length === 0 ?
+                            'No students registered yet. Use "New registration" to add the first one.' :
+                            'No matches for your search.') +
+                        '</div>' :
+                        '<table><thead><tr><th>Reg no</th><th>Photo</th><th>Name</th><th>Course</th><th>Position</th><th>CGPA</th><th>Preference</th><th>Profile</th></tr></thead><tbody>' +
+                        rows +
+                        '</tbody></table>') +
+                    '  </div>' +
+                    '</div>'
+                );
+            }
+
+            function profileView() {
+                var s = state.students.find(function(x) {
+                    return x.regNo === state.profileRegNo;
+                });
+                if (!s) {
+                    return (
+                        '' +
+                        '<div class="profile-wrap">' +
+                        '  <a class="back-link" id="backToAdmin">&larr; Back to registered students</a>' +
+                        '  <div class="card"><div class="empty-state">No student found for reg no <b>' +
+                        escapeHtml(state.profileRegNo) +
+                        '</b>.</div></div>' +
+                        '</div>'
+                    );
+                }
+
+                var initials = (s.name || '?')
+                    .split(' ')
+                    .map(function(p) {
+                        return p[0];
+                    })
+                    .slice(0, 2)
+                    .join('')
+                    .toUpperCase();
+                var sPhoto = s.docs && s.docs.photo ? s.docs.photo.dataUrl : null;
+                var photoBlock = sPhoto ?
+                    '<img class="resume-photo" src="' + sPhoto + '" alt="' + escapeHtml(s.name) + '">' :
+                    '<div class="resume-photo-fallback">' + initials + '</div>';
+
+                function item(lbl, val) {
+                    return (
+                        '<div class="resume-item"><label>' +
+                        escapeHtml(lbl) +
+                        '</label><div>' +
+                        (val ? escapeHtml(val) : '&mdash;') +
+                        '</div></div>'
+                    );
+                }
+
+                function doc(lbl, docObj) {
+                    if (docObj && docObj.dataUrl) {
+                        return (
+                            '<a class="doc-chip" href="' +
+                            docObj.dataUrl +
+                            '" download="' +
+                            escapeHtml(docObj.fileName || lbl) +
+                            '" target="_blank" rel="noopener">' +
+                            escapeHtml(lbl) +
+                            (docObj.isPdf ? ' (PDF)' : '') +
+                            ' &#8599;</a>'
+                        );
+                    }
+                    return '<span class="doc-chip disabled">' + escapeHtml(lbl) + ' (not provided)</span>';
+                }
+
+                var resumeLink = resumeUrlFor(s.regNo);
+
+                return (
+                    '' +
+                    '<div class="profile-wrap">' +
+                    '  <a class="back-link" id="backToAdmin">&larr; Back to registered students</a>' +
+                    '  <div class="resume-card">' +
+                    '    <div class="resume-top">' +
+                    photoBlock +
+                    '      <div><div class="resume-name">' +
+                    escapeHtml(s.name) +
+                    '</div>' +
+                    '        <div class="resume-role">' +
+                    escapeHtml(s.position || 'Position not specified') +
+                    ' &middot; ' +
+                    escapeHtml(s.course || '') +
+                    '</div>' +
+                    '        <div class="resume-reg">Reg No: ' +
+                    escapeHtml(s.regNo) +
+                    ' &middot; Registered ' +
+                    escapeHtml(s.registrationDate || '') +
+                    '</div>' +
+                    '      </div>' +
+                    '    </div>' +
+                    '    <div class="resume-body">' +
+                    '      <div class="resume-section"><h3>Contact</h3><div class="resume-grid">' +
+                    item('Email', s.email) +
+                    item('Phone', s.phone) +
+                    '      </div></div>' +
+                    '      <div class="resume-section"><h3>Academic record</h3><div class="resume-grid">' +
+                    item('Enrollment number', s.enrollment) +
+                    item('CGPA', s.cgpa) +
+                    item('10th %', s.tenth) +
+                    item('12th %', s.twelfth) +
+                    '      </div></div>' +
+                    '      <div class="resume-section"><h3>Placement</h3><div class="resume-grid">' +
+                    item('Position applied for', s.position) +
+                    item('Consent', s.preference) +
+                    (s.preference === 'Opt-Out' ? item('Opt-out reason', s.optOutReason) : '') +
+                    '      </div></div>' +
+                    '      <div class="resume-section"><h3>Documents</h3><div class="doc-links">' +
+                    doc('University ID', s.docs && s.docs.idCard) +
+                    doc('Signature', s.docs && s.docs.signature) +
+                    doc('Government ID', s.docs && s.docs.govtId) +
+                    '      </div></div>' +
+                    '      <div class="resume-section"><h3>Shareable resume URL</h3>' +
+                    '        <input readonly value="' +
+                    escapeHtml(resumeLink) +
+                    '" style="width:100%; font-size:12px; color:#555;" onclick="this.select()">' +
+                    '      </div>' +
+                    '    </div>' +
+                    '  </div>' +
+                    '</div>'
+                );
+            }
+
+            function render() {
+                var app = document.getElementById('app');
+                if (state.loading) {
+                    app.innerHTML =
+                        '<div class="container"><div class="card"><div class="empty-state">Loading registered students&hellip;</div></div></div>';
+                    return;
+                }
+
+                var body =
+                    state.view === 'profile' ?
+                    profileView() :
+                    state.view === 'admin' ?
+                    adminView() :
+                    registerView();
+
+                app.innerHTML =
+                    '' +
+                    (state.toast ? '<div class="toast">' + escapeHtml(state.toast) + '</div>' : '') +
+                    (state.view === 'profile' ?
+                        body :
+                        '<div class="container">' + topbar() + body + '</div>');
+
+                attachHandlers();
+            }
+
+            function attachHandlers() {
+                var navRegister = document.getElementById('navRegister');
+                var navAdmin = document.getElementById('navAdmin');
+                if (navRegister)
+                    navRegister.onclick = function() {
+                        goTo('register');
+                    };
+                if (navAdmin)
+                    navAdmin.onclick = function() {
+                        goTo('admin');
+                    };
+
+                var form = document.getElementById('studentForm');
+                if (form) form.addEventListener('submit', handleSubmit);
+
+                var resetBtn = document.getElementById('resetFormBtn');
+                if (resetBtn)
+                    resetBtn.addEventListener('click', function() {
+                        setTimeout(function() {
+                            state.docs = emptyDocs();
+                            render();
+                        }, 0);
+                    });
+
+                var pref = document.getElementById('communicationPreference');
+                if (pref)
+                    pref.addEventListener('change', function() {
+                        var box = document.getElementById('optOutBox');
+                        box.style.display = this.value === 'Opt-Out' ? 'block' : 'none';
+                    });
+
+                var docFileInputs = document.querySelectorAll('.doc-file-input');
+                docFileInputs.forEach(function(input) {
+                    input.addEventListener('change', function(e) {
+                        var key = this.getAttribute('data-doc-key');
+                        if (e.target.files && e.target.files[0]) {
+                            handleDocFile(key, e.target.files[0]);
+                        }
+                    });
+                });
+
+                var removeDocBtns = document.querySelectorAll('.remove-photo-btn');
+                removeDocBtns.forEach(function(btn) {
+                    btn.onclick = function() {
+                        clearDoc(this.getAttribute('data-doc-key'));
+                    };
+                });
+
+                var goRegisterBtn = document.getElementById('goRegisterBtn');
+                if (goRegisterBtn)
+                    goRegisterBtn.onclick = function() {
+                        goTo('register');
+                    };
+
+                var downloadCsvBtn = document.getElementById('downloadCsvBtn');
+                if (downloadCsvBtn) downloadCsvBtn.onclick = downloadCSV;
+
+                var searchBox = document.getElementById('searchBox');
+                if (searchBox) {
+                    searchBox.addEventListener('input', function() {
+                        state.search = this.value;
+                        render();
+                        var el = document.getElementById('searchBox');
+                        if (el) {
+                            el.focus();
+                            el.setSelectionRange(el.value.length, el.value.length);
+                        }
+                    });
+                }
+
+                var viewLinks = document.querySelectorAll('[data-action="view"]');
+                viewLinks.forEach(function(el) {
+                    el.onclick = function() {
+                        openProfile(this.getAttribute('data-regno'));
+                    };
+                });
+
+                var backLink = document.getElementById('backToAdmin');
+                if (backLink)
+                    backLink.onclick = function() {
+                        goTo('admin');
+                    };
+            }
+
+            parseHash();
+            render();
+            loadStudents();
+        })();
+    </script>
+</body>
+
+</html>
